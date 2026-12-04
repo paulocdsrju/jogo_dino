@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dino Game | Protótipo</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0f172a;color:#e2e8f0;font-family:system-ui,sans-serif;padding:24px}
+main{width:min(100%,850px);background:#1e293b;border:1px solid #475569;border-radius:20px;padding:clamp(16px,4vw,32px)}
+small{color:#93c5fd;letter-spacing:.12em;font-weight:700}h1{margin:8px 0;font-size:clamp(2rem,6vw,3rem)}p{line-height:1.5;color:#cbd5e1}
+.hud{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:24px 0 12px}canvas{width:100%;height:auto;display:block;background:#0b1220;border:1px solid #64748b;border-radius:12px}
+.controls{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}button{font:inherit;font-weight:700;padding:12px 20px;border-radius:8px;border:1px solid #93c5fd;cursor:pointer;color:#0f172a;background:#93c5fd}button.secondary{background:transparent;color:#e2e8f0}button:focus-visible{outline:3px solid #fbbf24;outline-offset:4px}button:disabled{opacity:.5;cursor:default}#status{min-height:1.5em}
+</style>
+</head>
+<body>
+<main>
+<small>GAME DEV / PROTÓTIPO 01</small>
+<h1>Dino Game</h1>
+<p>Desvie dos obstáculos e marque pontos. Use Espaço, seta para cima ou o botão Pular.</p>
+<div class="hud"><strong>Pontuação: <output id="score">0</output></strong><span>Corrida infinita</span></div>
+<canvas id="game" width="720" height="260" role="img" aria-label="Cenário do jogo com dinossauro e obstáculos">Seu navegador não suporta canvas.</canvas>
+<div class="controls"><button id="start">Iniciar</button><button id="jump" class="secondary" disabled>Pular</button></div>
+<p id="status" role="status">Pronto para jogar.</p>
+</main>
+<script>
+"use strict";
+function initialState(){return {jump:0,velocity:0,obstacle:760,score:0,running:true};}
+function jump(state){if(state.running&&state.jump===0)state.velocity=440;}
+function advance(state,dt){
+  if(!state.running)return;
+  state.jump+=state.velocity*dt;
+  state.velocity-=1250*dt;
+  if(state.jump<=0){state.jump=0;state.velocity=0;}
+  state.obstacle-=(230+Math.min(state.score*7,180))*dt;
+  if(state.obstacle<114&&state.obstacle+24>78&&state.jump<34){state.running=false;return;}
+  if(state.obstacle+24<0){state.score++;state.obstacle=760;}
+}
+const canvas=document.getElementById("game");
+const ctx=canvas.getContext("2d");
+const start=document.getElementById("start");
+const jumpButton=document.getElementById("jump");
+const score=document.getElementById("score");
+const status=document.getElementById("status");
+let state=initialState();state.running=false;
+let frame=0,last=0;
+function draw(){
+  ctx.fillStyle="#0b1220";ctx.fillRect(0,0,720,260);
+  ctx.fillStyle="#1e293b";ctx.fillRect(0,210,720,50);
+  ctx.strokeStyle="#64748b";ctx.beginPath();ctx.moveTo(0,210);ctx.lineTo(720,210);ctx.stroke();
+  const y=210-state.jump;
+  ctx.fillStyle="#86efac";ctx.fillRect(78,y-28,29,23);ctx.fillRect(96,y-38,18,17);ctx.fillRect(70,y-23,10,8);ctx.fillRect(82,y-5,7,5);ctx.fillRect(98,y-5,7,5);
+  ctx.fillStyle="#0b1220";ctx.fillRect(107,y-34,3,3);
+  ctx.fillStyle="#fbbf24";ctx.fillRect(state.obstacle,176,24,34);
+  score.textContent=String(state.score);
+}
+function loop(now){
+  const dt=last?Math.min((now-last)/1000,.033):0;last=now;
+  advance(state,dt);draw();
+  if(state.running){frame=requestAnimationFrame(loop);}else{
+    status.textContent="Fim de jogo! Pontuação: "+state.score+".";
+    start.textContent="Reiniciar";start.disabled=false;jumpButton.disabled=true;
+  }
+}
+start.addEventListener("click",()=>{
+  cancelAnimationFrame(frame);state=initialState();last=0;
+  status.textContent="Partida em andamento.";start.disabled=true;jumpButton.disabled=false;draw();frame=requestAnimationFrame(loop);
+});
+jumpButton.addEventListener("click",()=>jump(state));
+document.addEventListener("keydown",event=>{
+  if(!state.running||event.altKey||event.ctrlKey||event.metaKey)return;
+  if(event.code==="Space"||event.code==="ArrowUp"){event.preventDefault();if(!event.repeat)jump(state);}
+});
+draw();
+</script>
+</body>
+</html>

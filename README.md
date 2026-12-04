@@ -2,9 +2,9 @@
 
 # Dino Game
 
-**Projeto de jogo de corrida infinita em planejamento**
+**Protótipo de jogo de corrida infinita**
 
-![Status](https://img.shields.io/badge/Status-Planejamento-D97706?style=flat-square) ![Categoria](https://img.shields.io/badge/Categoria-Game%20Dev-334155?style=flat-square)
+![Status](https://img.shields.io/badge/Status-Prot%C3%B3tipo-2563EB?style=flat-square) ![Categoria](https://img.shields.io/badge/Categoria-Game%20Dev-334155?style=flat-square)
 
 </div>
 
@@ -12,31 +12,37 @@
 
 ## Visão geral
 
-Proposta de um jogo inspirado no gênero de corrida infinita, em que um personagem precisa superar obstáculos e acumular pontos. Este repositório está na fase inicial de definição do projeto.
+Proposta de um jogo inspirado no gênero de corrida infinita, em que um personagem precisa superar obstáculos e acumular pontos. O primeiro protótipo utiliza HTML, CSS e JavaScript, sem bibliotecas externas.
 
-> **Estado atual:** ainda não existe uma versão jogável. Os recursos descritos a seguir são propostas, não funcionalidades implementadas.
+> **Estado atual:** protótipo jogável com salto, obstáculos, colisão, pontuação, dificuldade progressiva e reinício.
 
-## Escopo proposto
+## Funcionalidades do protótipo
 
-| Funcionalidade | Planejamento |
+| Funcionalidade | Descrição |
 | :--- | :--- |
-| Personagem | Movimento e salto para desviar de obstáculos. |
+| Personagem | Salto para desviar de obstáculos. |
 | Cenário | Percurso lateral com obstáculos sucessivos. |
-| Pontuação | Contagem de pontos durante a partida. |
+| Pontuação | Um ponto por obstáculo superado. |
 | Dificuldade | Aumento gradual do desafio. |
 | Reinício | Possibilidade de iniciar uma nova partida. |
 
 ## Roteiro de desenvolvimento
 
-- [ ] Definir a linguagem e as ferramentas de desenvolvimento.
-- [ ] Construir o protótipo do personagem e do cenário.
-- [ ] Implementar obstáculos e detecção de colisão.
-- [ ] Adicionar pontuação, dificuldade e reinício.
-- [ ] Testar e documentar a primeira versão jogável.
+- [x] Definir a linguagem e as ferramentas de desenvolvimento.
+- [x] Construir o protótipo do personagem e do cenário.
+- [x] Implementar obstáculos e detecção de colisão.
+- [x] Adicionar pontuação, dificuldade e reinício.
+- [x] Documentar o protótipo e verificar a lógica do motor (salto, colisão e pontuação).
+- [ ] Realizar testes completos em navegadores e dispositivos.
+- [ ] Aprimorar a arte, a acessibilidade e a variedade de obstáculos.
 
 ## Como executar
 
-Ainda não há código-fonte ou versão executável neste repositório. As instruções de instalação e execução serão documentadas quando o protótipo estiver disponível.
+1. Clone ou baixe este repositório.
+2. Abra [`index.html`](index.html) em um navegador moderno.
+3. Clique em **Iniciar** e use Espaço, seta para cima ou **Pular** para saltar.
+
+Não é necessário instalar dependências ou iniciar um servidor. O jogo não está publicado como site neste momento.
 
 ## Objetivos de aprendizado
 
