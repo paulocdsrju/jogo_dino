@@ -36,6 +36,8 @@ Proposta de um jogo inspirado no gênero de corrida infinita, em que um personag
 - [ ] Realizar testes completos em navegadores e dispositivos.
 - [ ] Aprimorar a arte, a acessibilidade e a variedade de obstáculos.
 
+O recorde é salvo no armazenamento local do navegador quando disponível. Se o armazenamento estiver bloqueado, o recorde permanece apenas durante a sessão.
+
 ## Como executar
 
 1. Clone ou baixe este repositório.

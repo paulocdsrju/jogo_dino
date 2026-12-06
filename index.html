@@ -17,7 +17,7 @@ small{color:#93c5fd;letter-spacing:.12em;font-weight:700}h1{margin:8px 0;font-si
 <small>GAME DEV / PROTÓTIPO 01</small>
 <h1>Dino Game</h1>
 <p>Desvie dos obstáculos e marque pontos. Use Espaço, seta para cima ou o botão Pular.</p>
-<div class="hud"><strong>Pontuação: <output id="score">0</output></strong><span>Corrida infinita</span></div>
+<div class="hud"><strong>Pontuação: <output id="score">0</output></strong><strong>Recorde: <output id="best">0</output></strong><span>Corrida infinita</span></div>
 <canvas id="game" width="720" height="260" role="img" aria-label="Cenário do jogo com dinossauro e obstáculos">Seu navegador não suporta canvas.</canvas>
 <div class="controls"><button id="start">Iniciar</button><button id="jump" class="secondary" disabled>Pular</button></div>
 <p id="status" role="status">Pronto para jogar.</p>
@@ -41,6 +41,20 @@ const start=document.getElementById("start");
 const jumpButton=document.getElementById("jump");
 const score=document.getElementById("score");
 const status=document.getElementById("status");
+const bestOutput=document.getElementById("best");
+const bestKey="dino-game-best-v1";
+function readBest(storage){
+  try {
+    const value=Number(storage().getItem(bestKey));
+    return Number.isSafeInteger(value)&&value>=0?value:0;
+  } catch(error){return 0;}
+}
+function saveBest(storage,value){
+  try {storage().setItem(bestKey,String(value));} catch(error){}
+}
+const storage=()=>window.localStorage;
+let best=readBest(storage);
+bestOutput.textContent=String(best);
 let state=initialState();state.running=false;
 let frame=0,last=0;
 function draw(){
@@ -57,6 +71,9 @@ function loop(now){
   const dt=last?Math.min((now-last)/1000,.033):0;last=now;
   advance(state,dt);draw();
   if(state.running){frame=requestAnimationFrame(loop);}else{
+    if(state.score>best){
+      best=state.score;bestOutput.textContent=String(best);saveBest(storage,best);
+    }
     status.textContent="Fim de jogo! Pontuação: "+state.score+".";
     start.textContent="Reiniciar";start.disabled=false;jumpButton.disabled=true;
   }
