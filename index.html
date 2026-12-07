@@ -75,12 +75,15 @@ function loop(now){
       best=state.score;bestOutput.textContent=String(best);saveBest(storage,best);
     }
     status.textContent="Fim de jogo! Pontuação: "+state.score+".";
+    const restoreFocus=document.activeElement===jumpButton;
     start.textContent="Reiniciar";start.disabled=false;jumpButton.disabled=true;
+    if(restoreFocus)start.focus();
   }
 }
 start.addEventListener("click",()=>{
   cancelAnimationFrame(frame);state=initialState();last=0;
-  status.textContent="Partida em andamento.";start.disabled=true;jumpButton.disabled=false;draw();frame=requestAnimationFrame(loop);
+  status.textContent="Partida em andamento.";start.disabled=true;jumpButton.disabled=false;
+  jumpButton.focus();draw();frame=requestAnimationFrame(loop);
 });
 jumpButton.addEventListener("click",()=>jump(state));
 document.addEventListener("keydown",event=>{
