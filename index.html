@@ -17,7 +17,7 @@ small{color:#93c5fd;letter-spacing:.12em;font-weight:700}h1{margin:8px 0;font-si
 <small>GAME DEV / PROTÓTIPO 01</small>
 <h1>Dino Game</h1>
 <p>Desvie dos obstáculos e marque pontos. Use Espaço, seta para cima ou o botão Pular.</p>
-<div class="hud"><strong>Pontuação: <output id="score">0</output></strong><strong>Recorde: <output id="best">0</output></strong><span>Corrida infinita</span></div>
+<div class="hud"><strong>Pontuação: <span id="score">0</span></strong><strong>Recorde: <span id="best">0</span></strong><span>Corrida infinita</span></div>
 <canvas id="game" width="720" height="260" role="img" aria-label="Cenário do jogo com dinossauro e obstáculos">Seu navegador não suporta canvas.</canvas>
 <div class="controls"><button id="start">Iniciar</button><button id="jump" class="secondary" disabled>Pular</button></div>
 <p id="status" role="status">Pronto para jogar.</p>
@@ -74,7 +74,7 @@ function loop(now){
     if(state.score>best){
       best=state.score;bestOutput.textContent=String(best);saveBest(storage,best);
     }
-    status.textContent="Fim de jogo! Pontuação: "+state.score+".";
+    status.textContent="Fim de jogo! Pontuação: "+state.score+". Recorde: "+best+".";
     const restoreFocus=document.activeElement===jumpButton;
     start.textContent="Reiniciar";start.disabled=false;jumpButton.disabled=true;
     if(restoreFocus)start.focus();
