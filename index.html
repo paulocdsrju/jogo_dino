@@ -27,7 +27,7 @@ small{color:#93c5fd;letter-spacing:.12em;font-weight:700}h1{margin:8px 0;font-si
 function initialState(){return {jump:0,velocity:0,obstacle:760,score:0,running:true};}
 function jump(state){if(state.running&&state.jump===0)state.velocity=440;}
 function advance(state,dt){
-  if(!state.running)return;
+  if(!state.running||dt<=0)return;
   state.jump+=state.velocity*dt;
   state.velocity-=1250*dt;
   if(state.jump<=0){state.jump=0;state.velocity=0;}
