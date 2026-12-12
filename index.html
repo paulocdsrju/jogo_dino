@@ -16,7 +16,7 @@ small{color:#93c5fd;letter-spacing:.12em;font-weight:700}h1{margin:8px 0;font-si
 <main>
 <small>GAME DEV / PROTÓTIPO 01</small>
 <h1>Dino Game</h1>
-<p>Desvie dos obstáculos e marque pontos. Use Espaço, seta para cima ou o botão Pular. Ao sair desta aba, a partida pausa.</p>
+<p>Desvie dos obstáculos e marque pontos. Use Espaço, seta para cima ou o botão Pular. Pressione Esc para pausar. Ao sair desta aba, a partida também pausa.</p>
 <div class="hud"><strong>Pontuação: <span id="score">0</span></strong><strong>Recorde: <span id="best">0</span></strong><span>Corrida infinita</span></div>
 <canvas id="game" width="720" height="260" role="img" aria-label="Cenário do jogo com dinossauro e obstáculos">Seu navegador não suporta canvas.</canvas>
 <div class="controls"><button id="start">Iniciar</button><button id="jump" class="secondary" disabled>Pular</button></div>
@@ -92,16 +92,18 @@ start.addEventListener("click",()=>{
 jumpButton.addEventListener("click",()=>jump(state));
 document.addEventListener("keydown",event=>{
   if(!state.running||paused||event.altKey||event.ctrlKey||event.metaKey)return;
+  if(event.code==="Escape"&&!event.repeat){event.preventDefault();pauseGame();return;}
   if(event.code==="Space"||event.code==="ArrowUp"){event.preventDefault();if(!event.repeat)jump(state);}
 });
-document.addEventListener("visibilitychange",()=>{
-  if(!document.hidden||!state.running||paused)return;
+function pauseGame(){
+  if(!state.running||paused)return;
   paused=true;cancelAnimationFrame(frame);
   const restoreFocus=document.activeElement===jumpButton;
   start.textContent="Retomar";start.disabled=false;jumpButton.disabled=true;
   status.textContent="Partida pausada. Selecione Retomar para continuar.";
   if(restoreFocus)start.focus();
-});
+}
+document.addEventListener("visibilitychange",()=>{if(document.hidden)pauseGame();});
 draw();
 </script>
 </body>
