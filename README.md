@@ -14,7 +14,7 @@
 
 Proposta de um jogo inspirado no gênero de corrida infinita, em que um personagem precisa superar obstáculos e acumular pontos. O primeiro protótipo utiliza HTML, CSS e JavaScript, sem bibliotecas externas.
 
-> **Estado atual:** protótipo jogável com salto, obstáculos, colisão, pontuação, recorde local, pausa manual com Esc ou automática ao trocar de aba, dificuldade progressiva e reinício.
+> **Estado atual:** protótipo jogável com salto, obstáculos, colisão, pontuação, recorde local, pausa manual por botão ou Esc ou automática ao trocar de aba, dificuldade progressiva e reinício.
 
 ## Funcionalidades do protótipo
 
@@ -24,7 +24,7 @@ Proposta de um jogo inspirado no gênero de corrida infinita, em que um personag
 | Cenário | Percurso lateral com obstáculos sucessivos. |
 | Pontuação | Um ponto por obstáculo superado. |
 | Recorde | Maior pontuação entre as partidas concluídas. |
-| Pausa | Pause com **Esc** ou trocando de aba. Use **Retomar** para voltar à mesma partida. |
+| Pausa | Pause com **Pausar**, **Esc** ou trocando de aba. Use **Retomar** para voltar à mesma partida. |
 | Dificuldade | Aumento gradual do desafio. |
 | Reinício | Possibilidade de iniciar uma nova partida. |
 
@@ -45,7 +45,7 @@ O recorde só é atualizado no fim da partida. Fechar ou recarregar a página an
 1. Clone ou baixe este repositório.
 2. Abra [`index.html`](index.html) em um navegador moderno.
 3. Clique em **Iniciar** e use Espaço, seta para cima ou **Pular** para saltar.
-4. Pressione **Esc** para pausar sem sair da aba. Use **Retomar** (com clique ou Enter quando o botão estiver em foco) para continuar com a mesma pontuação.
+4. Use **Pausar** ou pressione **Esc** para pausar sem sair da aba. Use **Retomar** (com clique ou Enter quando o botão estiver em foco) para continuar com a mesma pontuação.
 5. Trocar de aba também pausa o jogo; voltar à aba não o retoma automaticamente.
 
 Não é necessário instalar dependências ou iniciar um servidor. O jogo não está publicado como site neste momento.
