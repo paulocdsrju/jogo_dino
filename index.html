@@ -92,6 +92,9 @@ start.addEventListener("click",()=>{
 });
 jumpButton.addEventListener("click",()=>jump(state));
 document.addEventListener("keydown",event=>{
+  if(event.code==="Enter"&&event.repeat&&(event.target===start||event.target===jumpButton)){
+    event.preventDefault();return;
+  }
   if(!state.running||paused||event.altKey||event.ctrlKey||event.metaKey)return;
   if(event.code==="Escape"&&!event.repeat){event.preventDefault();pauseGame();return;}
   if(event.code==="Space"&&event.target===start)return;
