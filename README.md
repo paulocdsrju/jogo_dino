@@ -50,6 +50,18 @@ O recorde só é atualizado no fim da partida. Fechar ou recarregar a página an
 
 Não é necessário instalar dependências ou iniciar um servidor. O jogo não está publicado como site neste momento.
 
+### Teste opcional da pausa
+
+Com Python 3 e Playwright, execute na raiz do repositório:
+
+```bash
+python -m pip install playwright
+python -m playwright install chromium
+python tests/test_pausa.py
+```
+
+O teste verifica que segurar Enter não retoma a partida sozinho. Também cobre Esc, Espaço e o botão de pausa em tela com toque emulado. A instalação acima é só para testar; o jogo continua sem dependências.
+
 ## Objetivos de aprendizado
 
 Praticar lógica de jogos, controle de estados, eventos, organização de código e desenvolvimento incremental.
